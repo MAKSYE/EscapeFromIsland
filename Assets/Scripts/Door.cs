@@ -28,7 +28,7 @@ public class Door : MonoBehaviour, IInteractable
             transform.localRotation, target, openSpeed * Time.deltaTime);
     }
 
-    public string GetPrompt()
+    public string GetPrompt(Interactor interactor)
     {
         return isOpen ? "Зачинити двері" : "Відчинити двері";
     }
@@ -36,5 +36,6 @@ public class Door : MonoBehaviour, IInteractable
     public void Interact(Interactor interactor)
     {
         isOpen = !isOpen;
+        AudioManager.Play(isOpen ? Sfx.DoorOpen : Sfx.DoorClose, transform.position);
     }
 }

@@ -6,6 +6,7 @@ public class FirstPersonController : MonoBehaviour
 {
     [Header("Посилання")]
     public Transform cameraTransform;
+    public Animator characterAnimator;
 
     [Header("Рух")]
     public float walkSpeed = 4f;
@@ -15,13 +16,16 @@ public class FirstPersonController : MonoBehaviour
     public float gravity = -20f;
 
     [Header("Присідання")]
-    public float crouchHeight = 1.4f;       // висота капсули в присіді
+    public float crouchHeight = 1.4f;
     public float crouchTransitionSpeed = 10f;
-    public LayerMask obstacleMask = ~0;     // що вважається стелею
+    public LayerMask obstacleMask = ~0;
 
     [Header("Камера")]
     public float mouseSensitivity = 0.1f;
     public float maxLookAngle = 85f;
+
+    [Header("Фізика")]
+    public float pushSpeed = 2f;
 
     private CharacterController controller;
     private float verticalVelocity;
@@ -30,7 +34,9 @@ public class FirstPersonController : MonoBehaviour
     private float standHeight;
     private Vector3 standCenter;
     private float standEyeY;
+    private float standEyeZ;
     private bool isCrouching;
+    private Vector3 enemyPush;
 
     void Start()
     {
@@ -38,6 +44,7 @@ public class FirstPersonController : MonoBehaviour
         standHeight = controller.height;
         standCenter = controller.center;
         standEyeY = cameraTransform.localPosition.y;
+        standEyeZ = cameraTransform.localPosition.z;
         LockCursor(true);
     }
 
@@ -45,17 +52,37 @@ public class FirstPersonController : MonoBehaviour
     {
         if (Keyboard.current == null || Mouse.current == null) return;
 
-        // Esc звільняє курсор, клік мишею повертає його в гру
         if (Keyboard.current.escapeKey.wasPressedThisFrame) LockCursor(false);
-        if (Mouse.current.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked
-            && !InventoryUI.IsOpen)
+            if (Mouse.current.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked
+            && !InventoryUI.IsOpen
+            && (GameManager.Instance == null || GameManager.Instance.State == GameState.Playing))
             LockCursor(true);
 
-        if (Cursor.lockState != CursorLockMode.Locked) return;
+        if (Cursor.lockState != CursorLockMode.Locked)
+        {
+            // Меню чи інвентар відкриті: вводу немає, але гравітація й анімація тривають
+            ApplyGravityOnly();
+            return;
+        }
 
         HandleCrouch();
         Look();
         Move();
+    }
+
+        void ApplyGravityOnly()
+    {
+        if (controller.isGrounded && verticalVelocity < 0f)
+            verticalVelocity = -2f;
+
+        verticalVelocity += gravity * Time.deltaTime;
+        controller.Move(Vector3.up * verticalVelocity * Time.deltaTime);
+
+        if (characterAnimator != null)
+        {
+            characterAnimator.SetFloat("Speed", 0f, 0.05f, Time.deltaTime);
+            characterAnimator.SetBool("IsGrounded", controller.isGrounded);
+        }
     }
 
     void HandleCrouch()
@@ -68,7 +95,6 @@ public class FirstPersonController : MonoBehaviour
         else if (isCrouching && CanStandUp())
             isCrouching = false;
 
-        // Плавна зміна висоти капсули; ноги лишаються на місці
         float targetHeight = isCrouching ? crouchHeight : standHeight;
         float h = Mathf.Lerp(controller.height, targetHeight, crouchTransitionSpeed * Time.deltaTime);
         if (Mathf.Abs(h - targetHeight) < 0.001f) h = targetHeight;
@@ -77,13 +103,11 @@ public class FirstPersonController : MonoBehaviour
         controller.height = h;
         controller.center = new Vector3(standCenter.x, standCenter.y - diff / 2f, standCenter.z);
 
-        // Камера опускається разом з капсулою
         Vector3 camPos = cameraTransform.localPosition;
         camPos.y = standEyeY - diff;
         cameraTransform.localPosition = camPos;
     }
 
-    // Перевірка, чи немає над головою перешкоди (щоб не встати в стелю)
     bool CanStandUp()
     {
         float radius = controller.radius * 0.9f;
@@ -96,13 +120,16 @@ public class FirstPersonController : MonoBehaviour
     {
         Vector2 delta = Mouse.current.delta.ReadValue() * mouseSensitivity;
 
-        // Поворот тіла вліво-вправо
         transform.Rotate(Vector3.up * delta.x);
 
-        // Нахил камери вгору-вниз
         cameraPitch -= delta.y;
         cameraPitch = Mathf.Clamp(cameraPitch, -maxLookAngle, maxLookAngle);
         cameraTransform.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
+
+        float lookDownFactor = Mathf.Clamp01(cameraPitch / maxLookAngle);
+        Vector3 camPos = cameraTransform.localPosition;
+        camPos.z = Mathf.Lerp(standEyeZ, standEyeZ + 0.18f, lookDownFactor);
+        cameraTransform.localPosition = camPos;
     }
 
     void Move()
@@ -124,17 +151,56 @@ public class FirstPersonController : MonoBehaviour
 
         Vector3 horizontal = transform.TransformDirection(input) * speed;
 
-        // Гравітація та стрибок (у присіді стрибати не можна)
         if (controller.isGrounded && verticalVelocity < 0f)
             verticalVelocity = -2f;
 
         if (controller.isGrounded && !isCrouching && kb.spaceKey.wasPressedThisFrame)
+        {
             verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+            if (characterAnimator != null)
+                characterAnimator.SetTrigger("Jump");
+        }
 
         verticalVelocity += gravity * Time.deltaTime;
 
-        Vector3 velocity = horizontal + Vector3.up * verticalVelocity;
+        Vector3 velocity = horizontal + enemyPush + Vector3.up * verticalVelocity;
+        enemyPush = Vector3.zero;
         controller.Move(velocity * Time.deltaTime);
+
+        if (characterAnimator != null)
+        {
+            float targetSpeed = input.magnitude * speed;
+            characterAnimator.SetFloat("Speed", targetSpeed, 0.05f, Time.deltaTime);
+            characterAnimator.SetBool("IsGrounded", controller.isGrounded);
+            characterAnimator.SetBool("IsCrouching", isCrouching);
+        }
+    }
+
+    void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        if (hit.collider.GetComponentInParent<EnemyAI>() != null)
+        {
+            float playerFeetY = transform.position.y + controller.center.y - (controller.height / 2f);
+            if (playerFeetY > hit.collider.transform.position.y + 0.25f)
+            {
+                Vector3 slideDir = transform.position - hit.collider.transform.position;
+                slideDir.y = 0f;
+                if (slideDir.sqrMagnitude < 0.001f)
+                    slideDir = -transform.forward;
+
+                enemyPush = slideDir.normalized * 8f;
+            }
+            return;
+        }
+
+        Rigidbody body = hit.collider.attachedRigidbody;
+        if (body == null || body.isKinematic) return;
+
+        if (hit.moveDirection.y < -0.3f) return;
+
+        Vector3 push = new Vector3(hit.moveDirection.x, 0f, hit.moveDirection.z) * pushSpeed;
+        Vector3 v = body.linearVelocity;
+        body.linearVelocity = new Vector3(push.x, v.y, push.z);
     }
 
     void LockCursor(bool locked)

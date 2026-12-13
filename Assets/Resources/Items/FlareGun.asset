@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4ee3196cd31ca848b088590cf5de650, type: 3}
+  m_Name: FlareGun
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  displayName: "\u0420\u0430\u043A\u0435\u0442\u043D\u0438\u0446\u044F"
+  icon: {fileID: 0}
+  type: 1
+  maxStack: 1
+  description: 
+  healAmount: 0
+  hungerRestore: 0
+  toolType: 3
+  toolPower: 1
+  heldPrefab: {fileID: 7859640801927974672, guid: 6be62122f6871d444ac61fbb38bc5e48, type: 3}
+  gripPosition: {x: -0.265, y: 0.131, z: -0.102}
+  gripRotation: {x: 14.896588, y: 67.02516, z: 0.32119265}
+  gripScale: {x: 1, y: 1, z: 1}
+  damage: 0
+  attackRange: 2.5
+  attackCooldown: 0.6

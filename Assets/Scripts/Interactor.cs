@@ -20,9 +20,13 @@ public class Interactor : MonoBehaviour
     // Інвентар гравця (береться з того ж об'єкта Player)
     public Inventory Inventory { get; private set; }
 
+    // Хотбар гравця (що тримаємо в руці)
+    public Hotbar Hotbar { get; private set; }
+
     void Awake()
     {
         Inventory = GetComponent<Inventory>();
+        Hotbar = GetComponent<Hotbar>();
     }
 
     void Update()
@@ -61,7 +65,7 @@ public class Interactor : MonoBehaviour
         if (promptText == null) return;
 
         promptText.text = target != null
-            ? $"[{interactKey}] {target.GetPrompt()}"
+            ? $"[{interactKey}] {target.GetPrompt(this)}"
             : string.Empty;
     }
 }

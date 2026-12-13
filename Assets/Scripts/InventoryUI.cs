@@ -11,6 +11,9 @@ public class InventoryUI : MonoBehaviour
 {
     public static bool IsOpen { get; private set; }
 
+    // Спрацьовує, коли вікно інвентарю відкривається чи закривається (його слухає крафт)
+    public static event System.Action<bool> OnToggled;
+
     [Header("Посилання")]
     public Inventory inventory;
     public GameObject panel;   // панель із Grid Layout Group
@@ -42,11 +45,14 @@ public class InventoryUI : MonoBehaviour
     {
         if (Keyboard.current == null) return;
 
+        // Інвентар відкривається лише під час гри, не в меню чи паузі
+        if (GameManager.Instance != null && GameManager.Instance.State != GameState.Playing) return;
+
         if (Keyboard.current.tabKey.wasPressedThisFrame || Keyboard.current.iKey.wasPressedThisFrame)
             SetOpen(!IsOpen);
     }
 
-    void SetOpen(bool open)
+    public void SetOpen(bool open)
     {
         IsOpen = open;
         panel.SetActive(open);
@@ -56,15 +62,32 @@ public class InventoryUI : MonoBehaviour
         Cursor.visible = open;
 
         if (open) Refresh();
+
+        OnToggled?.Invoke(open);
+    }
+
+    // Клік по слоту: якщо відкрита скриня, предмет іде в неї, інакше використовується
+    void OnSlotClicked(int index)
+    {
+        if (ChestUI.IsOpen && ChestUI.Instance != null)
+            ChestUI.Instance.PutIntoChest(index);
+        else
+            inventory.UseSlot(index);
     }
 
     void BuildSlots()
     {
-        foreach (var slot in inventory.slots)
+        for (int i = 0; i < inventory.slots.Count; i++)
         {
+            int index = i;
+
             var go = new GameObject("Slot", typeof(RectTransform), typeof(Image));
             go.transform.SetParent(panel.transform, false);
-            go.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0.15f);
+            go.GetComponent<Image>().color = new Color(1f, 1f, 1f, i < inventory.hotbarSize ? 0.3f : 0.15f);
+
+            // Клік по слоту = використати предмет
+            var button = go.AddComponent<Button>();
+            button.onClick.AddListener(() => OnSlotClicked(index));
 
             var view = new SlotView
             {

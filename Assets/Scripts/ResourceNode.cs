@@ -1,14 +1,17 @@
 using UnityEngine;
 
-// Добуваємий ресурс: дерево, камінь, залізна руда тощо.
+// Добуваємий ресурс: дерево, камінь, залізна руда, кущ з ягодами тощо.
 // Кожне натискання E = один "удар". Предмет іде в інвентар гравця.
-// Коли удари закінчуються, об'єкт зникає.
+// Якщо вказано Required Tool, потрібно тримати відповідний інструмент у руці.
 public class ResourceNode : MonoBehaviour, IInteractable
 {
     [Header("Ресурс")]
     public ItemData item;            // який предмет видає (Wood, Stone...)
     public int amountPerHit = 2;
     public int hitsToDeplete = 5;
+
+    [Header("Вимоги")]
+    public ToolType requiredTool = ToolType.None;
 
     [Header("Текст підказки")]
     public string promptText = "Рубати";
@@ -20,8 +23,11 @@ public class ResourceNode : MonoBehaviour, IInteractable
         hitsLeft = hitsToDeplete;
     }
 
-    public string GetPrompt()
+    public string GetPrompt(Interactor interactor)
     {
+        if (!ToolMatches(GetHeldItem(interactor)))
+            return $"Потрібен інструмент: {ToolName(requiredTool)}";
+
         return $"{promptText} ({hitsLeft})";
     }
 
@@ -35,18 +41,66 @@ public class ResourceNode : MonoBehaviour, IInteractable
             return;
         }
 
-        int leftover = interactor.Inventory.Add(item, amountPerHit);
+        ItemData held = GetHeldItem(interactor);
+        if (!ToolMatches(held)) return;   // підказка вже каже, що потрібно
+
+        // Кращий інструмент дає більше ресурсів за удар
+        int power = requiredTool == ToolType.None ? 1 : Mathf.Max(1, held.toolPower);
+        int amount = amountPerHit * power;
+
+        int leftover = interactor.Inventory.Add(item, amount);
 
         // Нічого не влізло: удар не рахуємо
-        if (leftover >= amountPerHit)
+        if (leftover >= amount)
         {
             Debug.Log("Інвентар повний!");
             return;
         }
 
+        if (requiredTool != ToolType.None && interactor.Hotbar != null)
+            interactor.Hotbar.Swing();
+
         hitsLeft--;
+        PlayHarvestSound(hitsLeft <= 0);
 
         if (hitsLeft <= 0)
             Destroy(gameObject);
+    }
+
+    // Звук залежить від потрібного інструмента: сокира = дерево, кайло = камінь, без інструмента = підбір
+    void PlayHarvestSound(bool lastHit)
+    {
+        switch (requiredTool)
+        {
+            case ToolType.Axe:
+                AudioManager.Play(lastHit ? Sfx.TreeFell : Sfx.TreeHit, transform.position);
+                break;
+            case ToolType.Pickaxe:
+                AudioManager.Play(Sfx.StoneHit, transform.position);
+                break;
+            default:
+                AudioManager.Play(Sfx.Pickup);
+                break;
+        }
+    }
+
+    static ItemData GetHeldItem(Interactor interactor)
+    {
+        return interactor.Hotbar != null ? interactor.Hotbar.SelectedItem : null;
+    }
+
+    bool ToolMatches(ItemData held)
+    {
+        return requiredTool == ToolType.None || (held != null && held.toolType == requiredTool);
+    }
+
+    static string ToolName(ToolType type)
+    {
+        switch (type)
+        {
+            case ToolType.Axe: return "сокира";
+            case ToolType.Pickaxe: return "кайло";
+            default: return "-";
+        }
     }
 }
