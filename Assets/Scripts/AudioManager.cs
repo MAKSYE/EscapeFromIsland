@@ -14,7 +14,10 @@ public enum Sfx
     MeleeHit,
     ZombieScream,
     ZombieHit,
-    FlareShot
+    FlareShot,
+    PistolShot,
+    PistolReload,
+    EmptyClick
 }
 
 // Один екземпляр на сцені (порожній об'єкт AudioManager).
@@ -46,6 +49,9 @@ public class AudioManager : MonoBehaviour
     public AudioClip[] zombieScream; // зомбі помітив гравця
     public AudioClip[] zombieHit;    // зомбі вдарив гравця
     public AudioClip[] flareShot;
+    public AudioClip[] pistolShot;
+    public AudioClip[] pistolReload;
+    public AudioClip[] emptyClick;   // клац порожнього магазину
 
     [Header("Об'ємні звуки (3D): дальність чутності")]
     public float minDistance = 3f;
@@ -132,6 +138,9 @@ public class AudioManager : MonoBehaviour
             case Sfx.ZombieScream: clips = zombieScream; break;
             case Sfx.ZombieHit: clips = zombieHit; break;
             case Sfx.FlareShot: clips = flareShot; break;
+            case Sfx.PistolShot: clips = pistolShot; break;
+            case Sfx.PistolReload: clips = pistolReload; break;
+            case Sfx.EmptyClick: clips = emptyClick; break;
         }
 
         if (clips == null || clips.Length == 0) return null;

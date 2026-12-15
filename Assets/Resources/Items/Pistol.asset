@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4ee3196cd31ca848b088590cf5de650, type: 3}
+  m_Name: Pistol
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  displayName: "\u041F\u0456\u0441\u0442\u043E\u043B\u0435\u0442"
+  icon: {fileID: 0}
+  type: 2
+  maxStack: 1
+  description: 
+  healAmount: 0
+  hungerRestore: 0
+  toolType: 0
+  toolPower: 1
+  heldPrefab: {fileID: 8406903657925855255, guid: 0d6e342d8776ae044bc090c901310c2f, type: 3}
+  gripPosition: {x: -0.101, y: 0.037, z: -0.04}
+  gripRotation: {x: 4.3299117, y: 263.6773, z: 2.5390677}
+  gripScale: {x: 1, y: 1, z: 1}
+  damage: 25
+  attackRange: 100
+  attackCooldown: 0.25
+  isRanged: 1
+  ammoItem: {fileID: 11400000, guid: 6767d441476077b419cf9f99d9287b12, type: 2}
+  magazineSize: 12
+  reloadTime: 1.6
+  spread: 0.6
+  recoilKick: 8

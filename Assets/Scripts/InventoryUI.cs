@@ -47,6 +47,7 @@ public class InventoryUI : MonoBehaviour
 
         // Інвентар відкривається лише під час гри, не в меню чи паузі
         if (GameManager.Instance != null && GameManager.Instance.State != GameState.Playing) return;
+        if (NoteUI.IsOpen) return;   // поки відкрита записка, інвентар не відкривається
 
         if (Keyboard.current.tabKey.wasPressedThisFrame || Keyboard.current.iKey.wasPressedThisFrame)
             SetOpen(!IsOpen);

@@ -66,6 +66,13 @@ public class GameManager : MonoBehaviour
         {
             if (State == GameState.Playing)
             {
+                // Спочатку закриваємо записку, якщо вона відкрита
+                if (NoteUI.IsOpen && NoteUI.Instance != null)
+                {
+                    NoteUI.Instance.Close();
+                    return;
+                }
+
                 if (HelicopterRescue.IsEvacuating) return;   // під час евакуації паузи немає
 
                 // Спочатку закриваємо інвентар, і лише потім ставимо паузу

@@ -47,5 +47,13 @@ public class ItemData : ScriptableObject
     [Header("Бій (ЛКМ). Шкода 0 = предметом не вдарити")]
     public float damage = 0f;
     public float attackRange = 2.5f;
-    public float attackCooldown = 0.6f;
+    public float attackCooldown = 0.6f;    // для дальньої зброї: пауза між пострілами
+
+    [Header("Дальня зброя (пістолет). Damage має бути більше 0")]
+    public bool isRanged = false;
+    public ItemData ammoItem;              // який предмет іде як патрони
+    public int magazineSize = 12;
+    public float reloadTime = 1.6f;
+    public float spread = 0.6f;            // розкид у градусах
+    public float recoilKick = 8f;          // кут віддачі в руці
 }

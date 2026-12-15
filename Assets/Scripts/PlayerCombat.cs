@@ -37,7 +37,7 @@ public class PlayerCombat : MonoBehaviour
         if (Time.time < nextAttackTime) return;
 
         ItemData item = hotbar.SelectedItem;
-        if (item == null || item.damage <= 0f) return;   // предмет не вміє бити
+        if (item == null || item.damage <= 0f || item.isRanged) return;   // предмет не вміє бити
 
         nextAttackTime = Time.time + item.attackCooldown;
 

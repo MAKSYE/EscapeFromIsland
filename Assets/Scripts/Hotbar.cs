@@ -199,11 +199,25 @@ public class Hotbar : MonoBehaviour
         swingRoutine = StartCoroutine(SwingRoutine());
     }
 
+    // Віддача зброї: малий кут, швидко (від'ємний кут піднімає ствол)
+    public void Kick(float angle, float duration)
+    {
+        if (heldObject == null) return;
+
+        if (swingRoutine != null) StopCoroutine(swingRoutine);
+        swingRoutine = StartCoroutine(SwingRoutine(angle, duration));
+    }
+
     IEnumerator SwingRoutine()
     {
+        return SwingRoutine(swingAngle, swingDuration);
+    }
+
+    IEnumerator SwingRoutine(float angle, float duration)
+    {
         Transform target = useBone ? heldObject.transform : handPoint;
-        Quaternion swingRot = restRotation * Quaternion.Euler(swingAngle, 0f, 0f);
-        float half = swingDuration / 2f;
+        Quaternion swingRot = restRotation * Quaternion.Euler(angle, 0f, 0f);
+        float half = duration / 2f;
 
         for (float t = 0f; t < half; t += Time.deltaTime)
         {

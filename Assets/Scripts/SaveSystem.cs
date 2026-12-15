@@ -30,6 +30,9 @@ public class SaveData
 
     public string respawnBagName;
 
+    public int objectiveIndex;
+    public List<string> readNotes = new List<string>();
+
     public List<SlotData> inventory = new List<SlotData>();
     public List<ChestData> chests = new List<ChestData>();
 }
@@ -59,7 +62,9 @@ public static class SaveSystem
                 playerYaw = stats.transform.eulerAngles.y,
                 health = stats.Health,
                 hunger = stats.Hunger,
-                respawnBagName = SleepingBag.Active != null ? SleepingBag.Active.name : null
+                respawnBagName = SleepingBag.Active != null ? SleepingBag.Active.name : null,
+                objectiveIndex = ObjectiveTracker.Instance != null ? ObjectiveTracker.Instance.CurrentIndex : 0,
+                readNotes = NoteUI.GetReadNotes()
             };
 
             CollectSlots(stats.GetComponent<Inventory>(), data.inventory);
@@ -121,6 +126,11 @@ public static class SaveSystem
             if (chestData != null)
                 ApplySlots(chest.Inventory, chestData.slots, items);
         }
+
+        // Сюжет: прогрес цілей і прочитані записки
+        NoteUI.SetReadNotes(data.readNotes);
+        if (ObjectiveTracker.Instance != null)
+            ObjectiveTracker.Instance.SetProgress(data.objectiveIndex);
 
         // Точка відродження
         if (!string.IsNullOrEmpty(data.respawnBagName))
