@@ -56,6 +56,8 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         if (animator != null && HasTrigger(dieTrigger))
             animator.SetTrigger(dieTrigger);
 
+        AudioManager.Play(Sfx.ZombieDeath, transform.position);
+
         OnDied?.Invoke();
         Destroy(gameObject, removeDelay);
     }

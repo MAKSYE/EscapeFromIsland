@@ -9,7 +9,7 @@ public class SleepingBag : MonoBehaviour, IInteractable
 
     [Header("Відродження")]
     public Transform spawnPoint;     // порожній об'єкт НА ПІДЛОЗІ; його синя стрілка = куди дивитиметься гравець
-    public bool isDefault = true;    // стартова точка (має бути лише одна)
+    public bool isDefault = false;   // true = гра починається біля цього мішка (зазвичай не потрібно)
 
     public Transform SpawnTransform => spawnPoint != null ? spawnPoint : transform;
 
@@ -36,5 +36,8 @@ public class SleepingBag : MonoBehaviour, IInteractable
     {
         Active = this;
         Debug.Log("Точку відродження змінено");
+
+        if (GameManager.Instance != null)
+            GameManager.Instance.Message("Точку відродження збережено");
     }
 }

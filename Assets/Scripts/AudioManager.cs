@@ -14,6 +14,7 @@ public enum Sfx
     MeleeHit,
     ZombieScream,
     ZombieHit,
+    ZombieDeath,
     FlareShot,
     PistolShot,
     PistolReload,
@@ -48,6 +49,7 @@ public class AudioManager : MonoBehaviour
     public AudioClip[] meleeHit;     // удар ближньою зброєю
     public AudioClip[] zombieScream; // зомбі помітив гравця
     public AudioClip[] zombieHit;    // зомбі вдарив гравця
+    public AudioClip[] zombieDeath;  // смерть зомбі
     public AudioClip[] flareShot;
     public AudioClip[] pistolShot;
     public AudioClip[] pistolReload;
@@ -137,6 +139,7 @@ public class AudioManager : MonoBehaviour
             case Sfx.MeleeHit: clips = meleeHit; break;
             case Sfx.ZombieScream: clips = zombieScream; break;
             case Sfx.ZombieHit: clips = zombieHit; break;
+            case Sfx.ZombieDeath: clips = zombieDeath; break;
             case Sfx.FlareShot: clips = flareShot; break;
             case Sfx.PistolShot: clips = pistolShot; break;
             case Sfx.PistolReload: clips = pistolReload; break;

@@ -113,6 +113,14 @@ public class ObjectiveTracker : MonoBehaviour
         RefreshText();
     }
 
+    // Після смерті предмети зникають, тож лічильники "скільки здобуто" рахуються заново
+    public void ResetCounters()
+    {
+        seen.Clear();
+        if (inventory != null) UpdateSeen();
+        lastIndex = -1;
+    }
+
     // Завантаження збереження
     public void SetProgress(int newIndex)
     {
@@ -128,7 +136,7 @@ public class ObjectiveTracker : MonoBehaviour
 
         objectives.Add(new Objective
         {
-            text = "Прочитайте записку метеоролога в хатинці",
+            text = "Знайдіть хатинку на острові й прочитайте записку метеоролога",
             done = () => NoteUI.ReadCount >= 1
         });
 

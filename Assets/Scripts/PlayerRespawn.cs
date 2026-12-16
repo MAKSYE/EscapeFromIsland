@@ -17,6 +17,10 @@ public class PlayerRespawn : MonoBehaviour
     public float deathDelay = 1.5f;     // пауза між смертю й затемненням
     public float fadeDuration = 1f;
     public string deathMessage = "Ви загинули";
+    public bool loseInventoryOnDeath = true;   // після смерті всі речі зникають (скриня їх береже)
+
+    [Header("Старт гри")]
+    public Transform startPoint;               // де гравець з'являється на початку (наприклад, на пляжі)
 
     private PlayerStats stats;
     private CharacterController controller;
@@ -43,7 +47,15 @@ public class PlayerRespawn : MonoBehaviour
         BuildOverlay();
         stats.OnDeath += OnPlayerDied;
 
-        // Старт гри: прокидаємося в хатинці
+        // Точка старту (наприклад, пляж), якщо задана
+        if (startPoint != null)
+        {
+            startPosition = startPoint.position;
+            startRotation = startPoint.rotation;
+            TeleportTo(startPosition, startRotation);
+        }
+
+        // Якщо якийсь спальний мішок вже активний (позначений Is Default), стартуємо біля нього
         if (SleepingBag.Active != null)
         {
             var spawn = SleepingBag.Active.SpawnTransform;
@@ -67,6 +79,8 @@ public class PlayerRespawn : MonoBehaviour
         yield return Fade(0f, 1f);
         yield return new WaitForSeconds(0.8f);
 
+        LoseInventory();
+
         if (SleepingBag.Active != null)
         {
             var spawn = SleepingBag.Active.SpawnTransform;
@@ -80,6 +94,24 @@ public class PlayerRespawn : MonoBehaviour
         stats.Revive(respawnHealthFraction, respawnHungerFraction);
 
         yield return Fade(1f, 0f);
+
+        if (loseInventoryOnDeath && GameManager.Instance != null)
+            GameManager.Instance.Message("Ви втратили все спорядження. Те, що в скрині, збереглося");
+    }
+
+    // Після смерті всі речі гравця зникають: те, що лежить у скрині, лишається
+    void LoseInventory()
+    {
+        if (!loseInventoryOnDeath) return;
+
+        var inventory = GetComponent<Inventory>();
+        if (inventory == null) return;
+
+        inventory.ClearAll();
+
+        // Лічильники цілей рахуються заново (виконані цілі лишаються виконаними)
+        if (ObjectiveTracker.Instance != null)
+            ObjectiveTracker.Instance.ResetCounters();
     }
 
     // position = точка на підлозі
