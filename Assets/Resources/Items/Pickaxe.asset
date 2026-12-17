@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Pickaxe
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: "\u041A\u0430\u0439\u043B\u043E"
-  icon: {fileID: 0}
+  icon: {fileID: -1074726151554151694, guid: cde1c33718f23ca4b9292dc59e3d2ba8, type: 3}
   type: 1
   maxStack: 1
   description: 
@@ -28,3 +28,9 @@ MonoBehaviour:
   damage: 12
   attackRange: 2.5
   attackCooldown: 0.6
+  isRanged: 0
+  ammoItem: {fileID: 0}
+  magazineSize: 12
+  reloadTime: 1.6
+  spread: 0.6
+  recoilKick: 8

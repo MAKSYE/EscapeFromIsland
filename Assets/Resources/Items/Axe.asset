@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Axe
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: "\u0421\u043E\u043A\u0438\u0440\u0430"
-  icon: {fileID: 0}
+  icon: {fileID: 3633703450963972818, guid: 605c01f29128d0f489d9032116914928, type: 3}
   type: 1
   maxStack: 1
   description: 
@@ -28,3 +28,9 @@ MonoBehaviour:
   damage: 20
   attackRange: 2.5
   attackCooldown: 0.6
+  isRanged: 0
+  ammoItem: {fileID: 0}
+  magazineSize: 12
+  reloadTime: 1.6
+  spread: 0.6
+  recoilKick: 8

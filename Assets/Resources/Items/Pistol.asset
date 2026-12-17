@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Pistol
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: "\u041F\u0456\u0441\u0442\u043E\u043B\u0435\u0442"
-  icon: {fileID: 0}
+  icon: {fileID: -8640478987029946361, guid: 54153eaa89d308c4db32a0f0a7b13c57, type: 3}
   type: 2
   maxStack: 1
   description: 

@@ -13,9 +13,24 @@ MonoBehaviour:
   m_Name: Apple
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: "\u042F\u0431\u043B\u0443\u043A\u043E"
-  icon: {fileID: 0}
+  icon: {fileID: -3486350922791675609, guid: 8a41f753d708d7f4bb5fdc77d40b86cd, type: 3}
   type: 3
   maxStack: 20
   description: 
   healAmount: 0
   hungerRestore: 25
+  toolType: 0
+  toolPower: 1
+  heldPrefab: {fileID: 0}
+  gripPosition: {x: 0, y: 0, z: 0}
+  gripRotation: {x: 0, y: 0, z: 0}
+  gripScale: {x: 1, y: 1, z: 1}
+  damage: 0
+  attackRange: 2.5
+  attackCooldown: 0.6
+  isRanged: 0
+  ammoItem: {fileID: 0}
+  magazineSize: 12
+  reloadTime: 1.6
+  spread: 0.6
+  recoilKick: 8

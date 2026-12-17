@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: RedCrystal
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: "\u0427\u0435\u0440\u0432\u043E\u043D\u0438\u0439 \u043A\u0440\u0438\u0441\u0442\u0430\u043B"
-  icon: {fileID: 0}
+  icon: {fileID: -1783348508771938989, guid: 36aba48e168236b4ab80c6aa6b1465f0, type: 3}
   type: 0
   maxStack: 100
   description: 
@@ -28,3 +28,9 @@ MonoBehaviour:
   damage: 0
   attackRange: 2.5
   attackCooldown: 0.6
+  isRanged: 0
+  ammoItem: {fileID: 0}
+  magazineSize: 12
+  reloadTime: 1.6
+  spread: 0.6
+  recoilKick: 8

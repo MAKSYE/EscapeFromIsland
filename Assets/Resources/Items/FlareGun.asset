@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FlareGun
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: "\u0420\u0430\u043A\u0435\u0442\u043D\u0438\u0446\u044F"
-  icon: {fileID: 0}
+  icon: {fileID: -1123364523538164557, guid: a85b404268a7ba148b80b1c06770cf90, type: 3}
   type: 1
   maxStack: 1
   description: 
@@ -28,3 +28,9 @@ MonoBehaviour:
   damage: 0
   attackRange: 2.5
   attackCooldown: 0.6
+  isRanged: 0
+  ammoItem: {fileID: 0}
+  magazineSize: 12
+  reloadTime: 1.6
+  spread: 0.6
+  recoilKick: 8

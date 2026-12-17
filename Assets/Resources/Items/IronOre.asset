@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: IronOre
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: "\u0417\u0430\u043B\u0456\u0437\u043E"
-  icon: {fileID: 0}
+  icon: {fileID: 3222650747482585805, guid: 6b87a6cbb56004240a6c28d0307819ad, type: 3}
   type: 0
   maxStack: 100
   description: 
@@ -28,3 +28,9 @@ MonoBehaviour:
   damage: 0
   attackRange: 2.5
   attackCooldown: 0.6
+  isRanged: 0
+  ammoItem: {fileID: 0}
+  magazineSize: 12
+  reloadTime: 1.6
+  spread: 0.6
+  recoilKick: 8

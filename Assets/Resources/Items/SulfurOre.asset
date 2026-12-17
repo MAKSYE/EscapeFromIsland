@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SulfurOre
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: "\u0421\u0456\u0440\u043A\u0430"
-  icon: {fileID: 0}
+  icon: {fileID: 980150144421038039, guid: aa900c51e4600044aa030f6a2c7d9c60, type: 3}
   type: 0
   maxStack: 100
   description: 
@@ -28,3 +28,9 @@ MonoBehaviour:
   damage: 0
   attackRange: 2.5
   attackCooldown: 0.6
+  isRanged: 0
+  ammoItem: {fileID: 0}
+  magazineSize: 12
+  reloadTime: 1.6
+  spread: 0.6
+  recoilKick: 8
